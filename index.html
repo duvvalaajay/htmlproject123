@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HTML Mega Project — Enhanced Demo</title>
+  <meta name="description" content="A single-file demo showing common HTML elements with modern styling, accessibility and small JavaScript interactions." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#6ee7b7; --glass: rgba(255,255,255,0.03);
+      --radius:12px; --gap:18px; --maxw:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef6;background:linear-gradient(180deg,#071021 0%, #071724 60%);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:22px;display:grid;grid-template-columns:1fr 380px;gap:var(--gap)}
+    header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#34d399);display:grid;place-items:center;font-weight:700;color:#042024}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    main{display:grid;gap:18px}
+    .section-title{display:flex;align-items:center;justify-content:space-between}
+    .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    table{width:100%;border-collapse:collapse;background:var(--glass);border-radius:8px;overflow:hidden}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left}
+    th{background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.02));font-weight:600}
+    form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type=text],input[type=email],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:100px}
+    button{padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#34d399);color:#022;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    .controls{display:flex;gap:10px}
+    .media{display:grid;gap:8px}
+    .iframe-wrap{height:200px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    footer{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;padding-top:6px}
+    @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:16px}.card{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">HTML</div>
+        <div>
+          <h1>HTML Mega Project — Enhanced</h1>
+          <p class="lead">A modern single-file demo of HTML elements, accessibility and small JS interactions.</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="themeToggle" title="Toggle theme">Toggle Theme</button>
+        <a href="#demo" class="muted">Jump to demo</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="intro">
+        <div class="section-title">
+          <h2 style="margin:0">Intro & Purpose</h2>
+          <span class="muted">Single-file HTML/CSS/JS</span>
+        </div>
+        <p class="muted">This page demonstrates many commonly used HTML features (text formatting, lists, tables, forms, media embeds, and a tiny bit of interactivity). It's responsive and uses semantic tags and accessible attributes.</p>
+      </section>
+
+      <section class="card" id="text">
+        <h3>Text formatting examples</h3>
+        <p>Normal paragraph with <strong>strong</strong>, <em>emphasis</em>, <u>underline</u>, and <mark>highlight</mark>. Use <small>small text</small> for fine print.</p>
+        <p>Special characters: &amp; &lt; &gt; — superscript: x<sup>2</sup>, subscript: CO<sub>2</sub>.</p>
+      </section>
+
+      <section class="card" id="lists">
+        <h3>Lists</h3>
+        <div class="demo-grid">
+          <div>
+            <h4>Ordered</h4>
+            <ol>
+              <li>First</li>
+              <li>Second</li>
+              <li>Third</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Unordered</h4>
+            <ul>
+              <li>Apples</li>
+              <li>Bananas
+                <ul>
+                  <li>Small</li>
+                  <li>Large</li>
+                </ul>
+              </li>
+              <li>Cherries</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Description</h4>
+            <dl>
+              <dt>HTML</dt>
+              <dd>Markup language for web pages.</dd>
+              <dt>CSS</dt>
+              <dd>Styling for HTML.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="table">
+        <h3>Table</h3>
+        <table aria-describedby="table-desc">
+          <caption id="table-desc" class="muted">Example of a responsive data table</caption>
+          <thead>
+            <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Notebook</td><td>3</td><td>₹120</td></tr>
+            <tr><td>Pen</td><td>10</td><td>₹50</td></tr>
+            <tr><td>Marker</td><td>2</td><td>₹80</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th colspan="2">Total</th><th>₹250</th></tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="card" id="form">
+        <h3>Form (with simple JS validation)</h3>
+        <form id="demoForm" novalidate>
+          <div class="row">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option>General</option>
+            <option>Feedback</option>
+            <option>Bug report</option>
+          </select>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write something..."></textarea>
+          <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+            <button type="submit">Send</button>
+            <button type="button" id="fillBtn">Auto-fill (demo)</button>
+            <div id="formMsg" class="muted" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="media">
+        <h3>Media</h3>
+        <div class="media">
+          <figure>
+            <img src="https://via.placeholder.com/640x360.png?text=Sample+Image" alt="Sample placeholder" style="width:100%;border-radius:8px;display:block" />
+            <figcaption class="muted">Image with alt text (placeholder).</figcaption>
+          </figure>
+
+          <div>
+            <label class="muted">Audio</label>
+            <audio controls preload="none">
+              <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <div>
+            <label class="muted">Video</label>
+            <video controls width="100%" preload="none" style="border-radius:8px;display:block;">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+              Your browser does not support the video element.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="embed">
+        <h3>Embedding / iframe</h3>
+        <p class="muted">You can embed pages with an iframe — remember cross-origin limitations may block some pages.</p>
+        <div class="iframe-wrap">
+          <iframe src="https://example.com" title="Example site" style="width:100%;height:100%;border:0" sandbox="allow-same-origin allow-scripts" />
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="card">
+      <h3>Quick reference</h3>
+      <p class="muted">Accessibility tips:</p>
+      <ul>
+        <li>Always use <code>alt</code> on images.</li>
+        <li>Use labels for form controls.</li>
+        <li>Prefer semantic tags: <code>main</code>, <code>nav</code>, <code>header</code>, <code>section</code>.</li>
+      </ul>
+
+      <h4 style="margin-top:12px">Small tools</h4>
+      <p class="muted">Try these actions:</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="showHTML">Show Document Title</button>
+        <button id="scrollDemo">Scroll to Media</button>
+      </div>
+    </aside>
+
+    <footer class="muted">Built as a learning sandbox • Accessible examples • Single-file demo</footer>
+  </div>
+
+  <script>
+    // Theme toggle (light/dark as simple inversion)
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      if (document.documentElement.style.getPropertyValue('--bg') === ''){
+        // quick toggle by inverting background (simple demo)
+        document.documentElement.style.setProperty('--bg','#f6f8fb');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--muted','#506072');
+        document.documentElement.style.setProperty('--accent','#60a5fa');
+        document.body.style.color = '#082034';
+      } else {
+        document.documentElement.style.removeProperty('--bg');
+        document.documentElement.style.removeProperty('--card');
+        document.documentElement.style.removeProperty('--muted');
+        document.documentElement.style.removeProperty('--accent');
+        document.body.style.color = '';
+      }
+    });
+
+    // Form interactions
+    const demoForm = document.getElementById('demoForm');
+    const formMsg = document.getElementById('formMsg');
+    demoForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = demoForm.name.value.trim();
+      const email = demoForm.email.value.trim();
+      if (!name || !email) {
+        formMsg.textContent = 'Please fill name and email.';
+        return;
+      }
+      // Basic email pattern check
+      const re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+      if (!re.test(email)) { formMsg.textContent = 'Please provide a valid email.'; return; }
+      formMsg.textContent = 'Thanks — form submitted (demo only).';
+      demoForm.reset();
+    });
+    document.getElementById('fillBtn').addEventListener('click', ()=>{
+      demoForm.name.value = 'Ajay Yadav';
+      demoForm.email.value = 'ajay@example.com';
+      demoForm.message.value = 'Hello — this is a demo message.';
+    });
+
+    // Aside quick tools
+    document.getElementById('showHTML').addEventListener('click', ()=>alert(document.title));
+    document.getElementById('scrollDemo').addEventListener('click', ()=>document.getElementById('media').scrollIntoView({behavior:'smooth'}));
+  </script>
+</body>
+</html>
